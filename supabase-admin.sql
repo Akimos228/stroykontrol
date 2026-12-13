@@ -80,6 +80,11 @@ begin
     where not exists (select 1 from jsonb_array_elements(old.data::jsonb->'stages') o where o->>'id'=n->>'id')) then
     raise exception 'Новый этап должен одобрить администратор' using errcode='42501';
   end if;
+  if exists (select 1 from jsonb_array_elements(old.data::jsonb->'stages') o
+    where not exists (select 1 from jsonb_array_elements(new.data::jsonb->'stages') n
+      where n->>'id'=o->>'id' and (n->'completedAt') is not distinct from (o->'completedAt'))) then
+    raise exception 'Удалять, завершать и возвращать этапы в работу может только администратор' using errcode='42501';
+  end if;
   if exists (select 1 from jsonb_array_elements(old.data::jsonb->'items') o
     where not exists (select 1 from jsonb_array_elements(new.data::jsonb->'items') n where n->>'batch'=o->>'batch')) then
     raise exception 'Удалять поставки может только администратор' using errcode='42501';

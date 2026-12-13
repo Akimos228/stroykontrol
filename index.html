@@ -715,7 +715,7 @@ function stageCard(info,full){
  <div class="msg">${archived?`Поставок: ${items.length} · Комплектов готово: ${done}`:esc(text)}</div>
  ${full?`<div class="matlist">${items.length?items.map(m=>`<button class="matitem" data-open-batch="${esc(m.batch)}"><span><i class="dot ${statusOf(m)}"></i><b>${esc(m.material)}</b> <span class="sub">· ${esc(m.batch)}</span></span><span class="sub">${esc(labels[statusOf(m)])}</span></button>`).join(''):'<div class="sub">Нет привязанных поставок</div>'}</div>
  ${archived?'':`<div class="datefield"><label>Начало работ: <input type="date" value="${esc(st.start)}" data-stage-date="${id}" ${canEdit()?'':'disabled'}></label></div>`}
- ${canEdit()?`<details class="action-menu"><summary aria-label="Действия с этапом" title="Действия с этапом">⋯</summary><div><button class="mini" data-stage-action="${archived?'reopen':'complete'}" data-stage-id="${id}">${archived?'Вернуть в работу':'Завершить этап'}</button><button class="mini dng" data-stage-action="delete" data-stage-id="${id}">Удалить этап</button></div></details>`:''}`:''}</div>`;
+ ${isAdmin()?`<details class="action-menu"><summary aria-label="Действия с этапом" title="Действия с этапом">⋯</summary><div><button class="mini" data-stage-action="${archived?'reopen':'complete'}" data-stage-id="${id}">${archived?'Вернуть в работу':'Завершить этап'}</button><button class="mini dng" data-stage-action="delete" data-stage-id="${id}">Удалить этап</button></div></details>`:''}`:''}</div>`;
 }
 
 function render(){
@@ -866,7 +866,7 @@ $('reqBtn').addEventListener('click',()=>{
 });
 
 async function changeStage(action,id){
- if(!requireEditor())return;
+ if(!isAdmin())return;
  const stage=db.stages.find(s=>s.id===id);
  if(!stage)return;
  const removing=action==='delete';
