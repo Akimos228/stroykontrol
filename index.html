@@ -648,19 +648,30 @@ async function authRequest(path,body){
  if(!response.ok)throw new Error(data.msg||data.message||data.error_description||'Не удалось выполнить вход.');
  return data;
 }
+let projectRevision;
+const revisionFilter=value=>value===null?'is.null':'eq.'+encodeURIComponent(value);
 async function updateProject(change){
  if(!await ensureSession())throw new Error('Сессия истекла. Войдите снова и повторите действие.');
  const [row]=await sbRequest('/rest/v1/project_data?id=eq.1&select=data,updated_at');
  if(!row)throw new Error('Данные проекта пока недоступны.');
  const next=row.data;
  change(next);
- const revision=row.updated_at===null?'is.null':'eq.'+encodeURIComponent(row.updated_at);
+ const revision=revisionFilter(row.updated_at);
  const saved=await sbRequest('/rest/v1/project_data?id=eq.1&updated_at='+revision,{method:'PATCH',headers:{Prefer:'return=representation'},body:{data:next,updated_at:new Date().toISOString()}});
  if(!saved.length)throw new Error('Данные проекта изменились. Повторите действие.');
+ projectRevision=saved[0].updated_at;
  return next;
 }
-async function cloudPush(){if(!sessionToken())return;await sbRequest('/rest/v1/project_data?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{id:1,data:db,updated_at:new Date().toISOString()}});cloudReady=true}
-async function cloudPull(){const rows=await sbRequest('/rest/v1/project_data?id=eq.1&select=data');if(rows&&rows[0]&&rows[0].data){db=rows[0].data;db.stages=Array.isArray(db.stages)?db.stages:[];db.items=Array.isArray(db.items)?db.items:[];db.items.forEach(d=>d.attachments=d.attachments||[]);persist();return true}if(isAdmin()){await cloudPush();return true}return false}
+async function cloudPush(){
+ if(!await ensureSession())throw new Error('Сессия истекла. Войдите снова.');
+ const body={data:db,updated_at:new Date().toISOString()};
+ if(projectRevision===undefined)throw new Error('Сначала загрузите данные проекта.');
+ const saved=await sbRequest('/rest/v1/project_data?id=eq.1&updated_at='+revisionFilter(projectRevision),{method:'PATCH',headers:{Prefer:'return=representation'},body});
+ if(!saved.length)throw new Error('Данные изменились или доступ отозван. Обновите страницу.');
+ projectRevision=saved[0].updated_at;
+ cloudReady=true;
+}
+async function cloudPull(){const [row]=await sbRequest('/rest/v1/project_data?id=eq.1&select=data,updated_at');if(!row?.data)return false;projectRevision=row.updated_at;db=row.data;db.stages=Array.isArray(db.stages)?db.stages:[];db.items=Array.isArray(db.items)?db.items:[];db.items.forEach(d=>d.attachments=d.attachments||[]);persist();return true}
 async function initCloud(){try{const saved=localStorage.getItem(SESSION_KEY);if(saved)sbSession=JSON.parse(saved);if(sbSession&&sessionExpired())await refreshSession();setAuthUi();const changed=await cloudPull();cloudReady=true;if(changed)render()}catch(e){console.warn(e);toast('РћР±Р»Р°РєРѕ РїРѕРєР° РЅРµРґРѕСЃС‚СѓРїРЅРѕ. Р›РѕРєР°Р»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ СЃРѕС…СЂР°РЅРµРЅС‹.')}}
 function attachmentDb(){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(new Error('IndexedDB недоступна'));return}const req=indexedDB.open(ATTACH_DB,1);req.onupgradeneeded=()=>req.result.createObjectStore('files',{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Не удалось открыть хранилище файлов'))})}
 function attachmentPut(record){return attachmentDb().then(dbx=>new Promise((resolve,reject)=>{const tx=dbx.transaction('files','readwrite');tx.objectStore('files').put(record);tx.oncomplete=()=>{dbx.close();resolve()};tx.onerror=()=>{dbx.close();reject(tx.error||new Error('Не удалось сохранить файл'))}}))}
