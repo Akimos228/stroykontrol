@@ -363,6 +363,8 @@ tbody tr:hover td:first-child{background:#fafbfc}
 .modal h2{margin:0 0 4px;font-size:17px;letter-spacing:-.3px}
 .modal>p{color:var(--muted);font-size:12.5px;margin:0 0 16px;line-height:1.5}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;flex-wrap:wrap}
+#signatureCanvas{display:block;width:100%;height:150px;touch-action:none;cursor:crosshair;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-sm)}
+.signature-preview{display:block;max-width:100%;width:240px;height:auto;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-sm);margin:6px 0}
 
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
@@ -512,16 +514,16 @@ body.loading .app{opacity:1;transform:none!important}body.loading::before{conten
 <div class="tabs" role="tablist"><button class="tab active" data-view="overview">Обзор</button><button class="tab" data-view="stages">Этапы работ</button><button class="tab" data-view="deliveries">Поставки</button><button class="tab" data-view="report">Отчёт</button></div>
 
 <!-- ОБЗОР -->
-<div class="view active" id="view-overview"><div class="heading"><div><h1>Обзор документации</h1><p>Готовность паспортов и документов по поставкам относительно графика этапов работ</p></div><div class="top-actions"><button class="btn secondary" data-reset>Сбросить пример</button><button class="btn primary" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Добавить поставку</button></div></div>
+<div class="view active" id="view-overview"><div class="heading"><div><h1>Обзор документации</h1><p>Готовность паспортов и документов по поставкам относительно графика этапов работ</p></div><div class="top-actions"><button class="btn secondary" data-reset>Сбросить пример</button><button class="btn primary" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Подписать и передать</button></div></div>
 <div class="stats"><button class="stat" data-stat="all"><div class="stat-top">Всего поставок <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.3 12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3Z"/><path d="M3.5 7.3 12 12l8.5-4.7"/><path d="M12 12v9.5"/></svg></span></div><strong id="total">—</strong><small>Открыть весь реестр</small></button><button class="stat" data-stat="ok"><div class="stat-top">Комплект готов <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5"/></svg></span></div><strong id="ready">—</strong><small>Все документы получены и проверены</small></button><button class="stat" data-stat="bad"><div class="stat-top">Есть несоответствия <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.4"/><path d="M12 17.1h.01"/></svg></span></div><strong id="issues">—</strong><small>Нужна сверка партии</small></button><button class="stat" data-stat="warn"><div class="stat-top">Не хватает документов <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.4V12l3.1 2"/></svg></span></div><strong id="missing">—</strong><small>Комплект ещё не собран</small></button></div>
 <div class="panel"><div class="panel-head"><h2>Ближайшие этапы работ</h2><button class="mini" data-goto="stages">Все этапы <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13.5"/><path d="m12.6 5.6 6.4 6.4-6.4 6.4"/></svg></button></div><div style="padding:16px"><div class="stagegrid" id="stageStrip" style="margin:0"></div></div></div>
 <div class="bottom"><section class="smallpanel"><h3>Требуют внимания (по срочности этапа)</h3><div id="alerts"></div></section><section class="smallpanel"><h3>Готовность документации</h3><div class="progressrow"><span>Полностью проверенные комплекты</span><b id="percent">0%</b></div><div class="bar"><i id="progress" style="width:0%"></i></div><div class="progressrow"><span>Поставки с проблемами</span><b id="issuePercent">0%</b></div><div class="bar"><i id="issueProgress" style="width:0%;background:var(--warn)"></i></div><div class="progressrow"><span>Этапы с допуском к работам</span><b id="stagePercent">0%</b></div><div class="bar"><i id="stageProgress" style="width:0%;background:var(--ok)"></i></div><div class="rulebox"><strong>Как работает проверка</strong><br>Статус поставки считается по обязательным документам, отметкам о проверке и сверке партии. Допуск этапа — по статусам всех привязанных поставок и времени до начала работ. Это вспомогательный контроль, а не юридическое заключение.</div></section></div></div>
 
 <!-- ЭТАПЫ -->
-<div class="view" id="view-stages"><div class="heading"><div><h1>Этапы работ</h1><p>К каждому этапу привязаны материалы. Пока комплект документов не закрыт, этап не допускается к началу работ. Когда комплект закрыт — можно готовить исполнительную документацию.</p></div><div class="top-actions"><button class="btn secondary" data-add-stage><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Добавить этап</button><button class="btn primary" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Добавить поставку</button></div></div><div class="stagegrid" id="stageList"></div></div>
+<div class="view" id="view-stages"><div class="heading"><div><h1>Этапы работ</h1><p>К каждому этапу привязаны материалы. Пока комплект документов не закрыт, этап не допускается к началу работ. Когда комплект закрыт — можно готовить исполнительную документацию.</p></div><div class="top-actions"><button class="btn secondary" data-add-stage><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Добавить этап</button><button class="btn primary" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Подписать и передать</button></div></div><div class="stagegrid" id="stageList"></div></div>
 
 <!-- ПОСТАВКИ -->
-<div class="view" id="view-deliveries"><div class="heading"><div><h1>Поставки и материалы</h1><p>Реестр поставок с привязкой к этапам работ и ответственным</p></div><div class="top-actions"><button class="btn primary" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Добавить поставку</button></div></div>
+<div class="view" id="view-deliveries"><div class="heading"><div><h1>Поставки и материалы</h1><p>Реестр поставок с привязкой к этапам работ и ответственным</p></div><div class="top-actions"><button class="btn primary" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Подписать и передать</button></div></div>
 <section class="panel"><div class="panel-head"><h2>Реестр</h2><div class="filters"><input id="search" type="search" placeholder="Поиск материала, партии…" aria-label="Поиск"><select id="stageFilter" aria-label="Фильтр по этапу"></select><select id="statusFilter" aria-label="Фильтр по статусу"><option value="all">Все статусы</option><option value="ok">Комплект готов</option><option value="warn">Не хватает документов</option><option value="bad">Есть несоответствие</option><option value="review">На проверке</option></select></div></div><div class="tablewrap"><table><thead><tr><th>Материал / партия</th><th>Этап работ</th><th>Поставщик</th><th>Дата</th><th>Ответственный</th><th>Документы</th><th>Статус</th><th>Действие</th></tr></thead><tbody id="rows"></tbody></table></div></section></div>
 
 <!-- ОТЧЁТ -->
@@ -532,14 +534,15 @@ body.loading .app{opacity:1;transform:none!important}body.loading::before{conten
 <div class="footer-note">Учебный прототип · Не является действующей системой АО «Мостоотряд-7». Данные демонстрационные, сохранение выполняется локально в этом браузере.</div></div></main></div>
 
 <!-- ДОБАВИТЬ ПОСТАВКУ -->
-<div class="modalback" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle"><div class="modal"><h2 id="addTitle">Добавить поставку</h2><p>Укажи этап работ — система сформирует список документов и будет отслеживать срок до начала этапа.</p><form id="addForm"><div class="formgrid"><div class="field"><label for="material">Материал *</label><input id="material" required placeholder="Например, бетон М300"></div><div class="field"><label for="type">Тип материала *</label><select id="type"><option value="concrete">Бетон / раствор</option><option value="metal">Арматура / металл</option><option value="bulk">Щебень / песок</option><option value="other">Другой материал</option></select></div><div class="field"><label for="stage">Этап работ *</label><select id="stage" required></select></div><div class="field"><label for="owner">Ответственный за документы</label><select id="owner"><option>Снабжение</option><option>ПТО</option><option>Лаборатория</option><option>Прораб</option></select></div><div class="field"><label for="batch">Номер партии *</label><input id="batch" required placeholder="Например, Б-104"></div><div class="field"><label for="supplier">Поставщик *</label><input id="supplier" required placeholder="Название компании"></div><div class="field full"><label for="date">Дата поставки *</label><input id="date" type="date" required></div></div><div class="modal-actions"><button type="button" class="btn secondary" data-close="addModal">Отмена</button><button class="btn primary" type="submit">Добавить поставку</button></div></form></div></div>
+<div class="modalback" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle"><div class="modal"><h2 id="addTitle">Подписать и передать</h2><p>Укажи этап работ — система сформирует список документов и будет отслеживать срок до начала этапа.</p><form id="addForm"><div class="formgrid"><div class="field"><label for="material">Материал *</label><input id="material" required placeholder="Например, бетон М300"></div><div class="field"><label for="type">Тип материала *</label><select id="type"><option value="concrete">Бетон / раствор</option><option value="metal">Арматура / металл</option><option value="bulk">Щебень / песок</option><option value="other">Другой материал</option></select></div><div class="field"><label for="stage">Этап работ *</label><select id="stage" required></select></div><div class="field"><label for="owner">Ответственный за документы</label><select id="owner"><option>Снабжение</option><option>ПТО</option><option>Лаборатория</option><option>Прораб</option></select></div><div class="field"><label for="batch">Номер партии *</label><input id="batch" required placeholder="Например, Б-104"></div><div class="field"><label for="supplier">Поставщик *</label><input id="supplier" required placeholder="Название компании"></div><div class="field full"><label for="date">Дата поставки *</label><input id="date" type="date" required></div></div><div class="modal-actions"><button type="button" class="btn secondary" data-close="addModal">Отмена</button><button class="btn primary" type="submit">Подписать и передать</button></div></form></div></div>
 
 <!-- ДОБАВИТЬ ЭТАП -->
 <div class="modalback" id="stageModal" role="dialog" aria-modal="true" aria-labelledby="stageTitle"><div class="modal"><h2 id="stageTitle">Добавить этап работ</h2><p>Этап — это часть графика, к которой привязываются материалы и документы.</p><form id="stageForm"><div class="formgrid"><div class="field full"><label for="stName">Название этапа *</label><input id="stName" required placeholder="Например, Устройство деформационных швов"></div><div class="field full"><label for="stWork">Состав работ</label><input id="stWork" placeholder="Кратко: какие работы входят"></div><div class="field full"><label for="stStart">Плановое начало работ *</label><input id="stStart" type="date" required></div></div><div class="modal-actions"><button type="button" class="btn secondary" data-close="stageModal">Отмена</button><button class="btn primary" type="submit">Добавить этап</button></div></form></div></div>
 
 <!-- КАРТОЧКА -->
-<div class="modalback" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal"><h2 id="detailTitle">Карточка поставки</h2><p id="detailSubtitle"></p><div id="detailBody"></div><div id="reqArea"></div><div class="modal-actions"><button class="btn danger" id="delBtn" style="margin-right:auto">Удалить поставку</button><button class="btn secondary" id="reqBtn">Запрос поставщику</button><button class="btn secondary" data-close="detailModal">Закрыть</button><button class="btn primary" id="saveDetail">Сохранить проверку</button></div></div></div><!-- ВХОД -->
-<div class="modalback" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal auth-modal"><h2 id="authTitle">Вход для редактирования</h2><p>Просмотр доступен всем по ссылке. Вход нужен только для добавления и изменения данных.</p><form id="authForm"><div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" required autocomplete="email"></div><div class="field"><label for="authPassword">Пароль</label><input id="authPassword" type="password" required autocomplete="current-password"></div><div class="auth-error" id="authError" role="alert"></div><div class="modal-actions"><button type="button" class="btn secondary" data-close="authModal">Отмена</button><button class="btn primary" type="submit">Войти</button></div></form></div></div>
+<div class="modalback" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal"><h2 id="detailTitle">Карточка поставки</h2><p id="detailSubtitle"></p><div id="detailBody"></div><div id="reqArea"></div><div class="modal-actions"><button class="btn danger" id="delBtn" style="margin-right:auto">Удалить поставку</button><button class="btn secondary" id="reqBtn">Запрос поставщику</button><button class="btn secondary" data-close="detailModal">Закрыть</button><button class="btn primary" id="saveDetail">Согласовать</button></div></div></div><!-- ВХОД -->
+<div class="modalback" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal auth-modal"><h2 id="authTitle">Вход для редактирования</h2><p>Просмотр доступен всем по ссылке. Для редактирования войдите или создайте аккаунт с email и паролем.</p><form id="authForm"><div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" required autocomplete="email"></div><div class="field"><label for="authPassword">Пароль</label><input id="authPassword" type="password" required autocomplete="current-password"></div><div class="auth-error" id="authError" role="status"></div><div class="modal-actions"><button type="button" class="btn secondary" data-close="authModal">Отмена</button><button class="btn secondary" type="submit" value="signup">Создать аккаунт</button><button class="btn primary" type="submit" value="login">Войти</button></div></form></div></div>
+<dialog id="signatureModal" class="modal" aria-labelledby="signatureTitle"><h2 id="signatureTitle">Подпись поставки</h2><p id="signatureSubtitle"></p><form id="signatureForm"><div class="field"><label for="signatureName">Имя подписанта</label><input id="signatureName" required maxlength="100" autocomplete="name"></div><p id="signatureHint">Распишитесь мышью или пальцем. В карточке поставки появятся изображение подписи, имя и дата.</p><canvas id="signatureCanvas" width="480" height="150" aria-label="Поле для рукописной подписи" aria-describedby="signatureHint"></canvas><div class="auth-error" id="signatureError" role="alert"></div><div class="modal-actions"><button type="button" class="btn secondary" id="signatureClear">Очистить</button><button type="button" class="btn secondary" id="signatureCancel">Отмена</button><button class="btn primary" id="signatureSubmit" type="submit">Подписать и передать</button></div></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>document.body.classList.add("loading");window.addEventListener("error",function(){document.body.classList.remove("loading")});
@@ -607,6 +610,18 @@ async function sbRequest(path,options={}){const headers={...sbHeaders(),...(opti
 function setAvatar(){var a=document.querySelector('.avatar');if(!a)return;if(sessionToken()){var e=((sbSession&&sbSession.user&&sbSession.user.email)||'ID');a.textContent=e.slice(0,2).toUpperCase()}else{a.textContent=String.fromCharCode(1043)}}
 function setAuthUi(){setAvatar();const logged=!!sessionToken();$('authBtn').textContent=logged?'Выйти':'Войти';$('userName').textContent=logged?(sbSession.user?.email||'Пользователь'):'Гость';$('userSub').textContent=logged?'Редактор · данные синхронизируются':'Просмотр по ссылке';document.querySelectorAll('[data-add],[data-add-stage],[data-reset]').forEach(b=>b.title=logged?'':'Войдите, чтобы изменять данные')}
 function requireEditor(){if(sessionToken())return true;toast('Для изменения данных нужно войти в аккаунт.');openModal('authModal','authEmail');return false}
+function saveSession(session){
+ sbSession=session;
+ if(session)localStorage.setItem(SESSION_KEY,JSON.stringify(session));
+ else localStorage.removeItem(SESSION_KEY);
+ setAuthUi();
+}
+async function authRequest(path,body){
+ const response=await fetch(SUPABASE_URL+'/auth/v1/'+path,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const data=await response.json();
+ if(!response.ok)throw new Error(data.msg||data.message||data.error_description||'Не удалось выполнить вход.');
+ return data;
+}
 async function cloudPush(){if(!sessionToken())return;await sbRequest('/rest/v1/project_data?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{id:1,data:db,updated_at:new Date().toISOString()}});cloudReady=true}
 async function cloudPull(){const rows=await sbRequest('/rest/v1/project_data?id=eq.1&select=data');if(rows&&rows[0]&&rows[0].data){db=rows[0].data;db.stages=Array.isArray(db.stages)?db.stages:[];db.items=Array.isArray(db.items)?db.items:[];db.items.forEach(d=>d.attachments=d.attachments||[]);persist();return true}if(sessionToken()){await cloudPush();return true}return false}
 async function initCloud(){try{const saved=localStorage.getItem(SESSION_KEY);if(saved)sbSession=JSON.parse(saved);if(sbSession&&sessionExpired())await refreshSession();setAuthUi();const changed=await cloudPull();cloudReady=true;if(changed)render()}catch(e){console.warn(e);toast('РћР±Р»Р°РєРѕ РїРѕРєР° РЅРµРґРѕСЃС‚СѓРїРЅРѕ. Р›РѕРєР°Р»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ СЃРѕС…СЂР°РЅРµРЅС‹.')}}
@@ -697,9 +712,14 @@ document.querySelectorAll('[data-stat]').forEach(n=>n.addEventListener('click',(
 
 function openModal(id,focusId){$(id).classList.add('show');if(focusId)setTimeout(()=>{const el=$(focusId);el&&el.focus()},30)}
 function closeModal(id){$(id).classList.remove('show')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modalback.show').forEach(m=>m.classList.remove('show'))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('signatureModal').open)document.querySelectorAll('.modalback.show').forEach(m=>m.classList.remove('show'))});
 
 function docStateText(d,i){return d.docs[i]?(d.checked[i]?'Получен · проверен':'Получен · ожидает проверки'):'Не получен'}
+function signatureCard(title,signature){
+ if(!signature||!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(signature.image))return '';
+ const date=new Date(signature.at);
+ return `<div class="rulebox"><strong>${title}</strong><br><span class="sub">${esc(signature.name)} · ${esc(date.toLocaleString('ru-RU'))}</span><img class="signature-preview" src="${signature.image}" alt="${title}"></div>`;
+}
 function openDetails(batch){
  const d=db.items.find(x=>x.batch===batch);if(!d)return;activeBatch=batch;const docs=docsFor(d);const st=stageOf(d);
  $('reqArea').innerHTML='';
@@ -709,7 +729,8 @@ function openDetails(batch){
  <div class="formgrid" style="margin:12px 0"><div class="field"><label for="dStage">Этап работ</label><select id="dStage">${sortedStages().map(s=>`<option value="${esc(s.id)}" ${s.id===d.stage?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div><div class="field"><label for="dOwner">Ответственный</label><select id="dOwner">${['Снабжение','ПТО','Лаборатория','Прораб'].map(o=>`<option ${o===d.owner?'selected':''}>${o}</option>`).join('')}</select></div></div>
  <h3 style="font-size:14px;margin:16px 0 8px">Обязательные документы</h3><div class="doclist">${docs.map((name,i)=>`<div class="docitem"><input type="checkbox" data-doc="${i}" ${d.docs[i]?'checked':''}><span class="docmain"><b>${esc(name)}</b><small>${docStateText(d,i)}</small><br><span style="font-size:12px"><input type="checkbox" data-checked="${i}" ${d.checked[i]?'checked':''} ${d.docs[i]?'':'disabled'}> Документ проверен</span><label class="file-attach"><input type="file" data-file-doc="${i}" multiple><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Прикрепить файл</label><span class="file-hint">Можно выбрать несколько файлов</span><div class="attachment-list" data-attachments="${i}"></div></span></div>`).join('')}</div>
  <div class="rulebox"><label style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" id="batchMatch" ${d.batchMatch?'checked':''} style="margin-top:4px;accent-color:var(--purple)"><span><strong>Номер партии и маркировка совпадают</strong><br><small>Сверено с накладной и данными поставки.</small></span></label></div>
- <div class="field"><label for="note">Комментарий инженера (необязательно)</label><input id="note" value="${esc(d.note||'')}" placeholder="Например, запросили исправленный документ"></div>`;
+  <div class="field"><label for="note">Комментарий инженера (необязательно)</label><input id="note" value="${esc(d.note||'')}" placeholder="Например, запросили исправленный документ"></div>
+  ${signatureCard('Подпись при передаче',d.submissionSignature)}${signatureCard('Подпись при согласовании',d.approvalSignature)}`;
  const body=$('detailBody');
  function refreshState(i){const doc=body.querySelector(`input[data-doc="${i}"]`),chk=body.querySelector(`input[data-checked="${i}"]`);doc.closest('.docitem').querySelector('small').textContent=doc.checked?(chk.checked?'Получен · проверен':'Получен · ожидает проверки'):'Не получен'}
  body.querySelectorAll('input[data-doc]').forEach(el=>el.addEventListener('change',()=>{const i=+el.dataset.doc;const chk=body.querySelector(`input[data-checked="${i}"]`);if(!el.checked){chk.checked=false;chk.disabled=true}else chk.disabled=false;refreshState(i)}));
@@ -724,7 +745,11 @@ function readForm(d){
  const checked=n.map((_,i)=>body.querySelector(`input[data-checked="${i}"]`).checked&&docs[i]);
  return {docs,checked,batchMatch:$('batchMatch').checked,note:$('note').value.trim(),stage:$('dStage').value,owner:$('dOwner').value};
 }
-$('saveDetail').addEventListener('click',()=>{if(!requireEditor())return;const d=db.items.find(x=>x.batch===activeBatch);if(!d)return;Object.assign(d,readForm(d));persist();if(sessionToken())cloudPush().catch(e=>toast('Не удалось синхронизировать данные.'));closeModal('detailModal');render();toast('Проверка сохранена. Статусы поставки и этапа обновлены.')});
+$('saveDetail').addEventListener('click',()=>{
+ if(!requireEditor())return;
+ const delivery=db.items.find(x=>x.batch===activeBatch);
+ if(delivery)openSignature('Согласовать',delivery,readForm(delivery));
+});
 $('delBtn').addEventListener('click',()=>{if(!requireEditor())return;const d=db.items.find(x=>x.batch===activeBatch);if(!d)return;if(confirm(`Удалить поставку «${d.material}» (партия ${d.batch})? Это действие нельзя отменить.`)){db.items=db.items.filter(x=>x!==d);persist();if(sessionToken())cloudPush().catch(e=>toast('Не удалось синхронизировать данные.'));closeModal('detailModal');render();toast('Поставка удалена.')}});
 
 $('reqBtn').addEventListener('click',()=>{
@@ -753,8 +778,99 @@ document.querySelectorAll('.modalback').forEach(m=>m.addEventListener('mousedown
 
 $('addForm').addEventListener('submit',e=>{e.preventDefault();if(!requireEditor())return;const batch=$('batch').value.trim();if(db.items.some(d=>d.batch.toLowerCase()===batch.toLowerCase())){toast('Такая партия уже есть в реестре. Укажи уникальный номер.');return}
  const type=$('type').value;const n=docTemplates[type].length;
- db.items.unshift({material:$('material').value.trim(),type,batch,supplier:$('supplier').value.trim(),date:$('date').value,stage:$('stage').value,owner:$('owner').value,docs:Array(n).fill(false),checked:Array(n).fill(false),batchMatch:true,note:'',attachments:[]});
- persist();if(sessionToken())cloudPush().catch(e=>toast('Не удалось синхронизировать данные.'));e.target.reset();closeModal('addModal');render();toast('Поставка добавлена. Открой карточку и отметь документы.')});
+ const delivery={material:$('material').value.trim(),type,batch,supplier:$('supplier').value.trim(),date:$('date').value,stage:$('stage').value,owner:$('owner').value,docs:Array(n).fill(false),checked:Array(n).fill(false),batchMatch:true,note:'',attachments:[]};
+ if(!delivery.material||!batch||!delivery.supplier){toast('Заполните материал, номер партии и поставщика.');return}
+ openSignature('Подписать и передать',delivery);
+});
+
+const signatureDialog=$('signatureModal');
+const signatureCanvas=$('signatureCanvas');
+const signatureContext=signatureCanvas.getContext('2d');
+let signatureDraft=null;
+let signaturePointer=null;
+let signatureHasInk=false;
+let signatureSaving=false;
+function clearSignature(){
+ signatureContext.clearRect(0,0,signatureCanvas.width,signatureCanvas.height);
+ signatureHasInk=false;
+ signaturePointer=null;
+ $('signatureError').textContent='';
+}
+function openSignature(action,delivery,changes){
+ signatureDraft={delivery,changes};
+ $('signatureSubtitle').textContent=delivery.material+' · партия '+delivery.batch;
+ $('signatureSubmit').textContent=action;
+ clearSignature();
+ signatureDialog.showModal();
+}
+function signaturePoint(event){
+ const bounds=signatureCanvas.getBoundingClientRect();
+ return [(event.clientX-bounds.left)*signatureCanvas.width/bounds.width,(event.clientY-bounds.top)*signatureCanvas.height/bounds.height];
+}
+signatureCanvas.addEventListener('pointerdown',event=>{
+ if(signatureSaving||signaturePointer!==null||event.button!==0)return;
+ signaturePointer=event.pointerId;
+ signatureCanvas.setPointerCapture(event.pointerId);
+ signatureContext.strokeStyle='#18263c';
+ signatureContext.lineWidth=2.5;
+ signatureContext.lineCap='round';
+ signatureContext.lineJoin='round';
+ signatureContext.beginPath();
+ signatureContext.moveTo(...signaturePoint(event));
+});
+signatureCanvas.addEventListener('pointermove',event=>{
+ if(event.pointerId!==signaturePointer)return;
+ signatureContext.lineTo(...signaturePoint(event));
+ signatureContext.stroke();
+ signatureHasInk=true;
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])signatureCanvas.addEventListener(event,e=>{
+ if(e.pointerId===signaturePointer)signaturePointer=null;
+});
+$('signatureClear').onclick=clearSignature;
+$('signatureCancel').onclick=()=>signatureDialog.close();
+signatureDialog.addEventListener('cancel',event=>{if(signatureSaving)event.preventDefault()});
+signatureDialog.addEventListener('close',()=>{signatureDraft=null});
+$('signatureForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(signatureSaving||!signatureDraft)return;
+ const name=$('signatureName').value.trim();
+ if(!name||!signatureHasInk){$('signatureError').textContent='Укажите имя и распишитесь в поле.';return}
+ const {delivery,changes}=signatureDraft;
+ const signature={name,at:new Date().toISOString(),image:signatureCanvas.toDataURL('image/png')};
+ const buttons=signatureDialog.querySelectorAll('button');
+ signatureSaving=true;
+ buttons.forEach(button=>button.disabled=true);
+ try{
+  if(!await ensureSession())throw new Error('Сессия истекла. Войдите снова и повторите действие.');
+  const rows=await sbRequest('/rest/v1/project_data?id=eq.1&select=data,updated_at');
+  const row=rows[0];
+  if(!row)throw new Error('Данные проекта пока недоступны.');
+  const next=row.data;
+  const current=next.items.find(item=>item.batch.toLowerCase()===delivery.batch.toLowerCase());
+  if(changes){
+   if(!current)throw new Error('Поставка уже удалена. Обновите страницу.');
+   current.attachments=current.attachments||[];
+   if(JSON.stringify(current)!==JSON.stringify(delivery))throw new Error('Поставка изменилась. Обновите страницу и проверьте её заново.');
+   Object.assign(current,changes,{approvalSignature:signature});
+  }else{
+   if(current)throw new Error('Такая партия уже есть в реестре. Укажите уникальный номер.');
+   next.items.unshift({...delivery,submissionSignature:signature});
+  }
+  if(!next.stages.some(stage=>stage.id===(changes||delivery).stage))throw new Error('Выбранный этап уже удалён. Обновите страницу.');
+  const revision=row.updated_at===null?'is.null':'eq.'+encodeURIComponent(row.updated_at);
+  const saved=await sbRequest('/rest/v1/project_data?id=eq.1&updated_at='+revision,{method:'PATCH',headers:{Prefer:'return=representation'},body:{data:next,updated_at:new Date().toISOString()}});
+  if(!saved.length)throw new Error('Данные проекта изменились. Повторите действие.');
+  db=next;
+  persist();
+  signatureDialog.close();
+  if(changes)closeModal('detailModal');
+  else{$('addForm').reset();closeModal('addModal')}
+  render();
+  toast(changes?'Поставка согласована. Подпись прикреплена.':'Поставка подписана и передана.');
+ }catch(error){$('signatureError').textContent=error.message||'Не удалось сохранить подпись. Повторите попытку.'}
+ finally{signatureSaving=false;buttons.forEach(button=>button.disabled=false)}
+});
 $('stageForm').addEventListener('submit',e=>{e.preventDefault();if(!requireEditor())return;db.stages.push({id:'s'+Date.now().toString(36),name:$('stName').value.trim(),work:$('stWork').value.trim(),start:$('stStart').value});persist();if(sessionToken())cloudPush().catch(e=>toast('Не удалось синхронизировать данные.'));e.target.reset();closeModal('stageModal');render();toast('Этап добавлен. Теперь можно привязывать к нему поставки.')});
 document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>{if(!requireEditor())return;if(confirm('Вернуть исходные демонстрационные данные? Текущие изменения будут удалены.')){db=makeSeed();persist();if(sessionToken())cloudPush().catch(e=>toast('Не удалось синхронизировать данные.'));render();toast('Демонстрационные данные восстановлены')}}));
 
@@ -765,8 +881,34 @@ $('csvBtn').addEventListener('click',()=>{
  db.items.forEach(d=>{const st=stageOf(d);rows.push([d.material,d.batch,d.supplier,fmt(d.date),st?st.name:'',st?fmt(st.start):'',d.owner||'',labels[statusOf(d)],statusOf(d)==='ok'?'':noteFor(d)])});
  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stroykontrol_report_'+iso(TODAY)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('CSV сформирован');
 });
-$('authBtn').addEventListener('click',()=>{if(sessionToken()){signOut()}else openModal('authModal','authEmail')});
-$('authForm').addEventListener('submit',async e=>{e.preventDefault();$('authError').textContent='';try{await signIn($('authEmail').value.trim(),$('authPassword').value)}catch(err){$('authError').textContent='Не удалось войти. Проверьте email и пароль.'}});
+$('authBtn').addEventListener('click',()=>{
+ if(sessionToken()){
+  fetch(SUPABASE_URL+'/auth/v1/logout?scope=local',{method:'POST',headers:sbHeaders()}).catch(()=>{});
+  saveSession(null);
+ }else openModal('authModal','authEmail');
+});
+$('authForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const form=event.currentTarget;
+ const signup=event.submitter?.value==='signup';
+ const submitButtons=form.querySelectorAll('button[type="submit"]');
+ const email=$('authEmail').value.trim();
+ const password=$('authPassword').value;
+ $('authError').textContent='';
+ submitButtons.forEach(button=>button.disabled=true);
+ try{
+  const redirect=encodeURIComponent(location.origin+location.pathname);
+  const result=await authRequest(signup?'signup?redirect_to='+redirect:'token?grant_type=password',{email,password});
+  if(!result.access_token){$('authError').textContent='Проверьте почту. После подтверждения адреса войдите с email и паролем.';return}
+  saveSession(result);
+  $('authPassword').value='';
+  closeModal('authModal');
+  if(await cloudPull())render();
+  toast('Вход выполнен.');
+ }catch(error){$('authError').textContent=error.message; if(sessionToken())toast('Не удалось загрузить данные проекта.')}
+ finally{submitButtons.forEach(button=>button.disabled=false)}
+});
+if(/(?:^|[&#])access_token=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#overview');
 render();
 show(location.hash.slice(1),true);
 requestAnimationFrame(function(){document.body.classList.remove('loading')});
