@@ -531,7 +531,7 @@ body.loading .app{opacity:1;transform:none!important}body.loading::before{conten
 <section class="panel"><div class="panel-head"><h2>Готовность по этапам</h2></div><div class="tablewrap"><table style="min-width:760px"><thead><tr><th>Этап</th><th>Начало работ</th><th>До начала</th><th>Поставок</th><th>Закрыто</th><th>Допуск</th></tr></thead><tbody id="reportStages"></tbody></table></div></section>
 <section class="panel"><div class="panel-head"><h2>Открытые вопросы по документам</h2></div><div class="tablewrap"><table style="min-width:760px"><thead><tr><th>Материал / партия</th><th>Этап</th><th>Что не закрыто</th><th>Ответственный</th></tr></thead><tbody id="reportOpen"></tbody></table></div></section></div>
 
-<div class="footer-note">Учебный прототип · Не является действующей системой АО «Мостоотряд-7». Данные демонстрационные, сохранение выполняется локально в этом браузере.</div></div></main></div>
+<div class="footer-note">Учебный прототип · Поставки и подписи сохраняются в общей базе проекта.</div></div></main></div>
 
 <!-- ДОБАВИТЬ ПОСТАВКУ -->
 <div class="modalback" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle"><div class="modal"><h2 id="addTitle">Подписать и передать</h2><p>Укажи этап работ — система сформирует список документов и будет отслеживать срок до начала этапа.</p><form id="addForm"><div class="formgrid"><div class="field"><label for="material">Материал *</label><input id="material" required placeholder="Например, бетон М300"></div><div class="field"><label for="type">Тип материала *</label><select id="type"><option value="concrete">Бетон / раствор</option><option value="metal">Арматура / металл</option><option value="bulk">Щебень / песок</option><option value="other">Другой материал</option></select></div><div class="field"><label for="stage">Этап работ *</label><select id="stage" required></select></div><div class="field"><label for="owner">Ответственный за документы</label><select id="owner"><option>Снабжение</option><option>ПТО</option><option>Лаборатория</option><option>Прораб</option></select></div><div class="field"><label for="batch">Номер партии *</label><input id="batch" required placeholder="Например, Б-104"></div><div class="field"><label for="supplier">Поставщик *</label><input id="supplier" required placeholder="Название компании"></div><div class="field full"><label for="date">Дата поставки *</label><input id="date" type="date" required></div></div><div class="modal-actions"><button type="button" class="btn secondary" data-close="addModal">Отмена</button><button class="btn primary" type="submit">Подписать и передать</button></div></form></div></div>
@@ -803,6 +803,12 @@ function openSignature(action,delivery,changes){
  clearSignature();
  signatureDialog.showModal();
 }
+function deliverySnapshot(delivery){
+ return JSON.stringify(delivery,(_key,value)=>{
+  if(!value||typeof value!=='object'||Array.isArray(value))return value;
+  return Object.fromEntries(Object.keys(value).sort().map(key=>[key,value[key]]));
+ });
+}
 function signaturePoint(event){
  const bounds=signatureCanvas.getBoundingClientRect();
  return [(event.clientX-bounds.left)*signatureCanvas.width/bounds.width,(event.clientY-bounds.top)*signatureCanvas.height/bounds.height];
@@ -851,7 +857,7 @@ $('signatureForm').addEventListener('submit',async event=>{
   if(changes){
    if(!current)throw new Error('Поставка уже удалена. Обновите страницу.');
    current.attachments=current.attachments||[];
-   if(JSON.stringify(current)!==JSON.stringify(delivery))throw new Error('Поставка изменилась. Обновите страницу и проверьте её заново.');
+   if(deliverySnapshot(current)!==deliverySnapshot(delivery))throw new Error('Поставка изменилась. Обновите страницу и проверьте её заново.');
    Object.assign(current,changes,{approvalSignature:signature});
   }else{
    if(current)throw new Error('Такая партия уже есть в реестре. Укажите уникальный номер.');
