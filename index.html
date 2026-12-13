@@ -365,6 +365,8 @@ tbody tr:hover td:first-child{background:#fafbfc}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;flex-wrap:wrap}
 #signatureCanvas{display:block;width:100%;height:150px;touch-action:none;cursor:crosshair;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-sm)}
 .signature-preview{display:block;max-width:100%;width:240px;height:auto;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-sm);margin:6px 0}
+#detailModal [hidden]{display:none!important}
+.stagecard .datefield{flex-wrap:wrap}
 
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
@@ -511,7 +513,7 @@ tbody tr:hover td:first-child{background:#fafbfc}
 body.loading{overflow:hidden}body.loading::before{content:"";position:fixed;z-index:100;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--accent-fill),#ffd166,var(--accent-fill),transparent);background-size:220% 100%;animation:loadLine 1.1s linear infinite}body.loading .app{opacity:1;transform:none}.app{transition:opacity .22s ease,transform .22s ease}.view.active{animation:viewIn .2s ease-out}.stat,.panel,.smallpanel,.stagecard{animation:surfaceIn .28s ease both}.stats .stat:nth-child(2){animation-delay:.035s}.stats .stat:nth-child(3){animation-delay:.07s}.stats .stat:nth-child(4){animation-delay:.105s}.stagecard:nth-child(2){animation-delay:.04s}.stagecard:nth-child(3){animation-delay:.08s}.btn,.mini,.nav,.tab,.stat,.stagecard{transition:transform .14s ease,background .14s ease,border-color .14s ease,color .14s ease}.btn:active,.mini:active,.tab:active{transform:translateY(1px)}.stat:hover{transform:translateY(-2px)}.stagecard:hover{transform:translateY(-1px)}.btn.is-loading{pointer-events:none;opacity:.78}.btn.is-loading::before{content:"";width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .65s linear infinite}.cloud-state.syncing::after{content:"";display:inline-block;width:9px;height:9px;margin-left:6px;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-1px;animation:spin .65s linear infinite}@keyframes loadLine{from{background-position:100% 0}to{background-position:-100% 0}}@keyframes viewIn{from{opacity:.25;transform:translateY(3px)}to{opacity:1;transform:none}}@keyframes surfaceIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){body.loading::before{animation:none}.app,.view.active,.stat,.panel,.smallpanel,.stagecard{animation:none!important;transition:none!important}}/* ---------- дополнительная мягкая динамика ---------- */
 body.loading .app{opacity:1;transform:none!important}body.loading::before{content:"";position:fixed;z-index:100;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--accent-fill),#ffd166,var(--accent-fill),transparent);background-size:220% 100%;animation:loadLine 1s linear infinite}.app{transition:opacity .2s ease}.view.active{animation:viewIn .22s ease-out}.heading{animation:riseIn .3s ease both}.panel,.smallpanel{animation:riseIn .32s ease both}.stat{animation:cardIn .35s ease both}.stats .stat:nth-child(2){animation-delay:.04s}.stats .stat:nth-child(3){animation-delay:.08s}.stats .stat:nth-child(4){animation-delay:.12s}.stagecard{animation:cardIn .35s ease both}.stagecard:nth-child(2){animation-delay:.05s}.stagecard:nth-child(3){animation-delay:.1s}.alert{animation:rowIn .3s ease both}.alert:nth-child(2){animation-delay:.04s}.alert:nth-child(3){animation-delay:.08s}.alert:nth-child(4){animation-delay:.12s}.bar i{animation:barIn .7s cubic-bezier(.2,.8,.2,1) both}.btn:hover,.mini:hover{transform:translateY(-1px)}.nav::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:1px;background:var(--accent-fill);transform:scaleX(0);transform-origin:left;transition:transform .18s ease}.nav:hover::after,.nav.active::after{transform:scaleX(1)}.pill{animation:badgeIn .25s ease both}@keyframes loadLine{from{background-position:100% 0}to{background-position:-100% 0}}@keyframes viewIn{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}@keyframes riseIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes cardIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}@keyframes rowIn{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:none}}@keyframes barIn{from{width:0!important}to{}}@keyframes badgeIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){body.loading::before{animation:none}.app,.view.active,.heading,.panel,.smallpanel,.stat,.stagecard,.alert,.bar i,.pill{animation:none!important;transition:none!important}.btn:hover,.mini:hover{transform:none}}</style></head><body><div class="app"><aside class="side"><div class="brand"><div class="logo">СК</div><div><b>СтройКонтроль</b><small>Документы объекта</small></div></div><div class="navlabel">Рабочее пространство</div><nav aria-label="Разделы"><button class="nav active" data-view="overview"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span> Обзор</button><button class="nav" data-view="stages"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 3 7.4l9 4.6 9-4.6-9-4.6Z"/><path d="m3 12.4 9 4.6 9-4.6"/></svg></span> Этапы работ <em id="navStageBadge" style="display:none"></em></button><button class="nav" data-view="deliveries"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.3 12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3Z"/><path d="M3.5 7.3 12 12l8.5-4.7"/><path d="M12 12v9.5"/></svg></span> Поставки и материалы</button><button class="nav" data-view="report"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.2h18"/><path d="M6.5 20.2v-6.6"/><path d="M11.5 20.2V6.4"/><path d="M16.5 20.2v-3.4"/><path d="M21 20.2V9.6"/></svg></span> Отчёт</button></nav></aside>
 <main class="main"><header class="top"><div><div class="crumb" id="crumb">Объект / Мостовое сооружение / Обзор</div></div><div class="user"><div class="avatar">ИП</div><div><b id="userName">Гость</b><div class="sub" id="userSub">Просмотр по ссылке</div></div><button class="mini auth-btn" id="authBtn" type="button">Войти</button></div></header><div class="content">
-<div class="tabs" role="tablist"><button class="tab active" data-view="overview">Обзор</button><button class="tab" data-view="stages">Этапы работ</button><button class="tab" data-view="deliveries">Поставки</button><button class="tab" data-view="report">Отчёт</button></div>
+<div class="tabs" role="tablist"><button class="tab active" data-view="overview">Обзор</button><button class="tab" data-view="stages">Этапы работ</button><button class="tab" data-view="completed">Завершённые этапы</button><button class="tab" data-view="deliveries">Поставки</button><button class="tab" data-view="report">Отчёт</button></div>
 
 <!-- ОБЗОР -->
 <div class="view active" id="view-overview"><div class="heading"><div><h1>Обзор документации</h1><p>Готовность паспортов и документов по поставкам относительно графика этапов работ</p></div><div class="top-actions"><button class="btn secondary" data-reset>Сбросить пример</button><button class="btn primary" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Добавить поставку</button></div></div>
@@ -523,6 +525,7 @@ body.loading .app{opacity:1;transform:none!important}body.loading::before{conten
 <div class="view" id="view-stages"><div class="heading"><div><h1>Этапы работ</h1><p>К каждому этапу привязаны материалы. Пока комплект документов не закрыт, этап не допускается к началу работ. Когда комплект закрыт — можно готовить исполнительную документацию.</p></div><div class="top-actions"><button class="btn secondary" data-add-stage><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Добавить этап</button><button class="btn primary" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Добавить поставку</button></div></div><div class="stagegrid" id="stageList"></div></div>
 
 <!-- ПОСТАВКИ -->
+<div class="view" id="view-completed"><div class="heading"><div><h1>Завершённые этапы</h1></div></div><div class="stagegrid" id="completedList"></div></div>
 <div class="view" id="view-deliveries"><div class="heading"><div><h1>Поставки и материалы</h1><p>Реестр поставок с привязкой к этапам работ и ответственным</p></div><div class="top-actions"><button class="btn primary" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Добавить поставку</button></div></div>
 <section class="panel"><div class="panel-head"><h2>Реестр</h2><div class="filters"><input id="search" type="search" placeholder="Поиск материала, партии…" aria-label="Поиск"><select id="stageFilter" aria-label="Фильтр по этапу"></select><select id="statusFilter" aria-label="Фильтр по статусу"><option value="all">Все статусы</option><option value="ok">Комплект готов</option><option value="warn">Не хватает документов</option><option value="bad">Есть несоответствие</option><option value="review">На проверке</option></select></div></div><div class="tablewrap"><table><thead><tr><th>Материал / партия</th><th>Этап работ</th><th>Поставщик</th><th>Дата</th><th>Ответственный</th><th>Документы</th><th>Статус</th><th>Действие</th></tr></thead><tbody id="rows"></tbody></table></div></section></div>
 
@@ -563,7 +566,7 @@ const $=id=>document.getElementById(id);
 
 const docTemplates={concrete:['Паспорт качества / документ о качестве','Документ о соответствии (если требуется)','Накладная или документ поставки'],metal:['Паспорт качества на металл','Документ о соответствии (если требуется)','Накладная или документ поставки'],bulk:['Паспорт / документ о качестве материала','Результаты испытаний (если предусмотрены)','Накладная или документ поставки'],other:['Паспорт / документ о качестве материала','Документ о соответствии (если требуется)','Накладная или документ поставки']};
 const labels={ok:'Комплект готов',warn:'Не хватает документов',bad:'Есть несоответствие',review:'На проверке'};
-const viewNames={overview:'Обзор',stages:'Этапы работ',deliveries:'Поставки и материалы',report:'Отчёт'};
+const viewNames={overview:'Обзор',stages:'Этапы работ',completed:'Завершённые этапы',deliveries:'Поставки и материалы',report:'Отчёт'};
 
 function makeSeed(){
  const stages=[
@@ -622,6 +625,17 @@ async function authRequest(path,body){
  if(!response.ok)throw new Error(data.msg||data.message||data.error_description||'Не удалось выполнить вход.');
  return data;
 }
+async function updateProject(change){
+ if(!await ensureSession())throw new Error('Сессия истекла. Войдите снова и повторите действие.');
+ const [row]=await sbRequest('/rest/v1/project_data?id=eq.1&select=data,updated_at');
+ if(!row)throw new Error('Данные проекта пока недоступны.');
+ const next=row.data;
+ change(next);
+ const revision=row.updated_at===null?'is.null':'eq.'+encodeURIComponent(row.updated_at);
+ const saved=await sbRequest('/rest/v1/project_data?id=eq.1&updated_at='+revision,{method:'PATCH',headers:{Prefer:'return=representation'},body:{data:next,updated_at:new Date().toISOString()}});
+ if(!saved.length)throw new Error('Данные проекта изменились. Повторите действие.');
+ return next;
+}
 async function cloudPush(){if(!sessionToken())return;await sbRequest('/rest/v1/project_data?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{id:1,data:db,updated_at:new Date().toISOString()}});cloudReady=true}
 async function cloudPull(){const rows=await sbRequest('/rest/v1/project_data?id=eq.1&select=data');if(rows&&rows[0]&&rows[0].data){db=rows[0].data;db.stages=Array.isArray(db.stages)?db.stages:[];db.items=Array.isArray(db.items)?db.items:[];db.items.forEach(d=>d.attachments=d.attachments||[]);persist();return true}if(sessionToken()){await cloudPush();return true}return false}
 async function initCloud(){try{const saved=localStorage.getItem(SESSION_KEY);if(saved)sbSession=JSON.parse(saved);if(sbSession&&sessionExpired())await refreshSession();setAuthUi();const changed=await cloudPull();cloudReady=true;if(changed)render()}catch(e){console.warn(e);toast('РћР±Р»Р°РєРѕ РїРѕРєР° РЅРµРґРѕСЃС‚СѓРїРЅРѕ. Р›РѕРєР°Р»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ СЃРѕС…СЂР°РЅРµРЅС‹.')}}
@@ -654,22 +668,24 @@ function stageInfo(st){
   else{gate='review';label='Есть время';text=`Старт через ${d} дн., ${k}.`}}
  return {st,items,open,d,gate,label,text,done:items.length-open.length};
 }
-const sortedStages=()=>[...db.stages].sort((a,b)=>a.start.localeCompare(b.start));
+const sortedStages=()=>db.stages.filter(s=>!s.completedAt).sort((a,b)=>a.start.localeCompare(b.start));
+const activeDeliveries=()=>db.items.filter(d=>!stageOf(d)?.completedAt);
 const dayText=d=>d<0?`начат ${-d} дн. назад`:d===0?'старт сегодня':`через ${d} дн.`;
 
 function stageCard(info,full){
  const {st,items,gate,label,text,done,d}=info;const pct=items.length?Math.round(done/items.length*100):0;
- return `<div class="stagecard ${gate}"><h3>${esc(st.name)}</h3><div class="sub">${esc(st.work||'')}</div>
- <div class="row"><span class="chip">Старт: ${fmt(st.start)} · ${dayText(d)}</span><span class="pill ${gate}">${label}</span></div>
+ const id=esc(st.id),archived=!!st.completedAt;
+ return `<div class="stagecard ${archived?'ok':gate}"><h3>${esc(st.name)}</h3><div class="sub">${esc(st.work||'')}</div>
+ <div class="row"><span class="chip">${archived?'Завершён: '+fmt(st.completedAt.slice(0,10)):'Старт: '+fmt(st.start)+' · '+dayText(d)}</span><span class="pill ${archived?'ok':gate}">${archived?'Завершён':label}</span></div>
  <div class="bar" aria-hidden="true"><i style="width:${pct}%;background:var(${gate==='ok'?'--ok':gate==='bad'?'--bad':'--warn'})"></i></div>
- <div class="msg">${esc(text)}</div>
+ <div class="msg">${archived?`Поставок: ${items.length} · Комплектов готово: ${done}`:esc(text)}</div>
  ${full?`<div class="matlist">${items.length?items.map(m=>`<button class="matitem" data-open-batch="${esc(m.batch)}"><span><i class="dot ${statusOf(m)}"></i><b>${esc(m.material)}</b> <span class="sub">· ${esc(m.batch)}</span></span><span class="sub">${esc(labels[statusOf(m)])}</span></button>`).join(''):'<div class="sub">Нет привязанных поставок</div>'}</div>
- <div class="datefield"><label>Начало работ: <input type="date" value="${esc(st.start)}" data-stage-date="${esc(st.id)}"></label>${items.length?'':`<button class="mini dng" data-del-stage="${esc(st.id)}">Удалить этап</button>`}</div>`:''}</div>`;
+ <div class="datefield">${archived?`<button class="mini" data-stage-action="reopen" data-stage-id="${id}">Вернуть в работу</button>`:`<label>Начало работ: <input type="date" value="${esc(st.start)}" data-stage-date="${id}"></label><button class="mini" data-stage-action="complete" data-stage-id="${id}">Завершить этап</button>`}<button class="mini dng" data-stage-action="delete" data-stage-id="${id}">Удалить этап</button></div>`:''}</div>`;
 }
 
 function render(){
- const enriched=db.items.map(d=>({...d,status:statusOf(d)}));
- const total=db.items.length,ready=enriched.filter(d=>d.status==='ok').length,issues=enriched.filter(d=>d.status==='bad').length,missing=enriched.filter(d=>d.status==='warn').length,review=enriched.filter(d=>d.status==='review').length;
+ const enriched=activeDeliveries().map(d=>({...d,status:statusOf(d)}));
+ const total=enriched.length,ready=enriched.filter(d=>d.status==='ok').length,issues=enriched.filter(d=>d.status==='bad').length,missing=enriched.filter(d=>d.status==='warn').length,review=enriched.filter(d=>d.status==='review').length;
  const set=(id,v)=>$(id).textContent=v;
  set('total',total);set('ready',ready);set('issues',issues);set('missing',missing);
  const pr=n=>Math.round(n/Math.max(total,1)*100);
@@ -682,10 +698,11 @@ function render(){
  const upcoming=infos.filter(i=>!(i.d<0&&i.gate==='ok')).slice(0,3);
  $('stageStrip').innerHTML=upcoming.map(i=>stageCard(i,false)).join('')||'<div class="empty" style="grid-column:1/-1">Нет предстоящих этапов</div>';
  $('stageList').innerHTML=infos.map(i=>stageCard(i,true)).join('')||'<div class="empty" style="grid-column:1/-1">Этапов пока нет. Добавь первый этап кнопкой выше.</div>';
+ $('completedList').innerHTML=db.stages.filter(s=>s.completedAt).sort((a,b)=>b.completedAt.localeCompare(a.completedAt)).map(s=>stageCard(stageInfo(s),true)).join('')||'<div class="empty" style="grid-column:1/-1">Завершённых этапов пока нет.</div>';
  const attention=enriched.filter(d=>d.status!=='ok').map(d=>{const st=stageOf(d);const dd=st?daysTo(st.start):999;return {d,st,dd}}).sort((a,b)=>a.dd-b.dd).slice(0,6);
  $('alerts').innerHTML=attention.length?attention.map(({d,st,dd})=>`<div class="alert"><div class="alert-icon ${dd<=3?'bad':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.4"/><path d="M12 17.1h.01"/></svg></div><div><b>${esc(d.material)} · ${esc(d.batch)}</b><p>${st?'Этап «'+esc(st.name)+'» — '+dayText(dd)+'. ':''}${esc(noteFor(d))}</p><p><button class="mini" data-open-batch="${esc(d.batch)}">Открыть проверку</button></p></div></div>`).join(''):'<div class="empty">Нет проблемных поставок.</div>';
  const stf=$('stageFilter');const keep=stf.value||'all';
- stf.innerHTML='<option value="all">Все этапы</option>'+sortedStages().map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');stf.value=db.stages.some(s=>s.id===keep)?keep:'all';
+ stf.innerHTML='<option value="all">Все этапы</option>'+sortedStages().map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');stf.value=sortedStages().some(s=>s.id===keep)?keep:'all';
  const q=$('search').value.trim().toLowerCase(),f=$('statusFilter').value,sf=stf.value;
  const filtered=enriched.filter(d=>(f==='all'||d.status===f)&&(sf==='all'||d.stage===sf)&&[d.material,d.batch,d.supplier].join(' ').toLowerCase().includes(q));
  $('rows').innerHTML=filtered.length?filtered.map(d=>{const st=stageOf(d);return `<tr><td><div class="material">${esc(d.material)}</div><div class="sub">Партия: ${esc(d.batch)}</div></td><td>${st?`<span class="chip">${esc(st.name)}</span><div class="sub">${dayText(daysTo(st.start))}</div>`:'<span class="sub">не привязан</span>'}</td><td>${esc(d.supplier)}</td><td>${fmt(d.date)}</td><td>${esc(d.owner||'—')}</td><td>${d.docs.filter(Boolean).length} из ${docsFor(d).length}</td><td><span class="pill ${d.status}">${labels[d.status]}</span></td><td><button class="mini" data-open-batch="${esc(d.batch)}">Карточка проверки</button></td></tr>`}).join(''):`<tr><td colspan="8" class="empty">${total?'Ничего не найдено':'Поставок пока нет. Добавь первую кнопкой выше.'}</td></tr>`;
@@ -693,7 +710,7 @@ function render(){
  $('reportStages').innerHTML=infos.length?infos.map(i=>`<tr><td><div class="material">${esc(i.st.name)}</div><div class="sub">${esc(i.st.work||'')}</div></td><td>${fmt(i.st.start)}</td><td>${dayText(i.d)}</td><td>${i.items.length}</td><td>${i.done}</td><td><span class="pill ${i.gate}">${i.label}</span></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Этапов нет</td></tr>';
  const openItems=enriched.filter(d=>d.status!=='ok');
  $('reportOpen').innerHTML=openItems.length?openItems.map(d=>{const st=stageOf(d);return `<tr><td><div class="material">${esc(d.material)}</div><div class="sub">Партия: ${esc(d.batch)} · ${esc(d.supplier)}</div></td><td>${st?esc(st.name):'—'}</td><td>${esc(noteFor(d))}</td><td>${esc(d.owner||'—')}</td></tr>`}).join(''):'<tr><td colspan="4" class="empty">Открытых вопросов нет</td></tr>';
- const ss=$('stage');const cur=ss.value;ss.innerHTML=sortedStages().map(s=>`<option value="${esc(s.id)}">${esc(s.name)} (с ${fmt(s.start)})</option>`).join('');if(cur&&db.stages.some(s=>s.id===cur))ss.value=cur;
+ const ss=$('stage');const cur=ss.value;ss.innerHTML=sortedStages().map(s=>`<option value="${esc(s.id)}">${esc(s.name)} (с ${fmt(s.start)})</option>`).join('');if(cur&&sortedStages().some(s=>s.id===cur))ss.value=cur;
 }
 
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3000)}
@@ -706,6 +723,10 @@ function show(view,keepScroll){
  try{history.replaceState(null,'','#'+view)}catch(e){}
  if(!keepScroll)window.scrollTo(0,0);
 }
+const desktopArchiveNav=document.createElement('button');
+desktopArchiveNav.className='nav';desktopArchiveNav.dataset.view='completed';
+desktopArchiveNav.innerHTML='<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9m-10 4h6"/></svg></span> Завершённые этапы';
+document.querySelector('.nav[data-view="stages"]').after(desktopArchiveNav);
 document.querySelectorAll('[data-view]').forEach(n=>n.addEventListener('click',()=>show(n.dataset.view)));
 document.querySelectorAll('[data-goto]').forEach(n=>n.addEventListener('click',()=>show(n.dataset.goto)));
 document.querySelectorAll('[data-stat]').forEach(n=>n.addEventListener('click',()=>{$('search').value='';$('stageFilter').value='all';$('statusFilter').value=n.dataset.stat;render();show('deliveries')}));
@@ -721,12 +742,13 @@ function signatureCard(title,signature){
  return `<div class="rulebox"><strong>${title}</strong><br><span class="sub">${esc(signature.name)} · ${esc(date.toLocaleString('ru-RU'))}</span><img class="signature-preview" src="${signature.image}" alt="${title}"></div>`;
 }
 function openDetails(batch){
- const d=db.items.find(x=>x.batch===batch);if(!d)return;activeBatch=batch;const docs=docsFor(d);const st=stageOf(d);
+ const d=db.items.find(x=>x.batch===batch);if(!d)return;activeBatch=batch;const docs=docsFor(d);const st=stageOf(d),archived=!!st?.completedAt;
+ for(const id of ['delBtn','reqBtn','saveDetail'])$(id).hidden=archived;
  $('reqArea').innerHTML='';
  $('detailTitle').textContent=d.material+' · '+d.batch;
  $('detailSubtitle').textContent=d.supplier+' · Поставка: '+fmt(d.date);
- $('detailBody').innerHTML=`<div class="rulebox"><strong>Автоматический статус: ${labels[statusOf(d)]}</strong><br>${esc(noteFor(d))}${st?`<br><span class="sub">Этап «${esc(st.name)}»: ${dayText(daysTo(st.start))}</span>`:''}</div>
- <div class="formgrid" style="margin:12px 0"><div class="field"><label for="dStage">Этап работ</label><select id="dStage">${sortedStages().map(s=>`<option value="${esc(s.id)}" ${s.id===d.stage?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div><div class="field"><label for="dOwner">Ответственный</label><select id="dOwner">${['Снабжение','ПТО','Лаборатория','Прораб'].map(o=>`<option ${o===d.owner?'selected':''}>${o}</option>`).join('')}</select></div></div>
+ $('detailBody').innerHTML=`<div class="rulebox"><strong>Автоматический статус: ${labels[statusOf(d)]}</strong><br>${esc(noteFor(d))}${st?`<br><span class="sub">Этап «${esc(st.name)}»: ${archived?'завершён':dayText(daysTo(st.start))}</span>`:''}</div>
+  <div class="formgrid" style="margin:12px 0"><div class="field"><label for="dStage">Этап работ</label><select id="dStage">${(archived?[st]:sortedStages()).map(s=>`<option value="${esc(s.id)}" ${s.id===d.stage?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div><div class="field"><label for="dOwner">Ответственный</label><select id="dOwner">${['Снабжение','ПТО','Лаборатория','Прораб'].map(o=>`<option ${o===d.owner?'selected':''}>${o}</option>`).join('')}</select></div></div>
  <h3 style="font-size:14px;margin:16px 0 8px">Обязательные документы</h3><div class="doclist">${docs.map((name,i)=>`<div class="docitem"><input type="checkbox" data-doc="${i}" ${d.docs[i]?'checked':''}><span class="docmain"><b>${esc(name)}</b><small>${docStateText(d,i)}</small><br><span style="font-size:12px"><input type="checkbox" data-checked="${i}" ${d.checked[i]?'checked':''} ${d.docs[i]?'':'disabled'}> Документ проверен</span><label class="file-attach"><input type="file" data-file-doc="${i}" multiple><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Прикрепить файл</label><span class="file-hint">Можно выбрать несколько файлов</span><div class="attachment-list" data-attachments="${i}"></div></span></div>`).join('')}</div>
  <div class="rulebox"><label style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" id="batchMatch" ${d.batchMatch?'checked':''} style="margin-top:4px;accent-color:var(--purple)"><span><strong>Номер партии и маркировка совпадают</strong><br><small>Сверено с накладной и данными поставки.</small></span></label></div>
   <div class="field"><label for="note">Комментарий инженера (необязательно)</label><input id="note" value="${esc(d.note||'')}" placeholder="Например, запросили исправленный документ"></div>
@@ -737,6 +759,10 @@ function openDetails(batch){
  body.querySelectorAll('input[data-checked]').forEach(el=>el.addEventListener('change',()=>refreshState(+el.dataset.checked)));
  body.querySelectorAll('input[data-file-doc]').forEach(el=>el.addEventListener('change',()=>handleFileSelection(el,+el.dataset.fileDoc,d)));
  docs.forEach((_,i)=>renderAttachments(d,i));
+ if(archived){
+  body.querySelectorAll('input,select').forEach(el=>el.disabled=true);
+  body.querySelectorAll('.file-attach,.file-attach + .file-hint,[data-delete-attachment]').forEach(el=>el.hidden=true);
+ }
  openModal('detailModal');
 }
 function readForm(d){
@@ -748,7 +774,7 @@ function readForm(d){
 $('saveDetail').addEventListener('click',()=>{
  if(!requireEditor())return;
  const delivery=db.items.find(x=>x.batch===activeBatch);
- if(delivery)openSignature('Согласовать',delivery,readForm(delivery));
+ if(delivery&&!stageOf(delivery)?.completedAt)openSignature('Согласовать',delivery,readForm(delivery));
 });
 $('delBtn').addEventListener('click',()=>{if(!requireEditor())return;const d=db.items.find(x=>x.batch===activeBatch);if(!d)return;if(confirm(`Удалить поставку «${d.material}» (партия ${d.batch})? Это действие нельзя отменить.`)){db.items=db.items.filter(x=>x!==d);persist();if(sessionToken())cloudPush().catch(e=>toast('Не удалось синхронизировать данные.'));closeModal('detailModal');render();toast('Поставка удалена.')}});
 
@@ -762,16 +788,39 @@ $('reqBtn').addEventListener('click',()=>{
  $('copyReq').onclick=()=>{const ta=$('reqText');ta.select();const fb=()=>{try{document.execCommand('copy');toast('Текст скопирован')}catch(e){toast('Не удалось скопировать — выдели текст вручную')}};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(()=>toast('Текст скопирован'),fb)}else fb()};
 });
 
+async function changeStage(action,id){
+ if(!requireEditor())return;
+ const stage=db.stages.find(s=>s.id===id);
+ if(!stage)return;
+ const removing=action==='delete';
+ if(removing&&db.items.some(d=>d.stage===id)){toast('Сначала перенесите поставки на другой этап. Если этап завершён, верните его в работу.');return}
+ if(action==='complete'&&!confirm(`Завершить этап «${stage.name}»? Поставки, файлы и подписи останутся в архиве.`))return;
+ if(removing&&!confirm(`Удалить этап «${stage.name}»?`))return;
+ try{
+  const next=await updateProject(data=>{
+   const current=data.stages.find(s=>s.id===id);
+   if(!current)throw new Error('Этап уже удалён.');
+   if(removing){
+    if(data.items.some(d=>d.stage===id))throw new Error('На этапе есть поставки. Сначала перенесите их.');
+    data.stages=data.stages.filter(s=>s.id!==id);
+   }else if(action==='complete')current.completedAt ||= new Date().toISOString();
+   else if(action==='reopen')delete current.completedAt;
+  });
+  db=next;persist();render();
+  if(!removing)show(action==='complete'?'completed':'stages');
+  toast(removing?'Этап удалён.':action==='complete'?'Этап перенесён в завершённые.':'Этап возвращён в работу.');
+ }catch(error){toast(error.message||'Не удалось обновить этап.')}
+}
 document.addEventListener('click',e=>{
  const oa=e.target.closest('[data-open-attachment]');if(oa){openAttachment(oa.dataset.openAttachment);return}
  const da=e.target.closest('[data-delete-attachment]');if(da){if(confirm('Удалить прикреплённый файл?'))removeAttachment(da.dataset.deleteAttachment);return}
  const b=e.target.closest('[data-open-batch]');if(b){openDetails(b.dataset.openBatch);return}
- const ds=e.target.closest('[data-del-stage]');if(ds){if(!requireEditor())return;const st=db.stages.find(s=>s.id===ds.dataset.delStage);if(st&&confirm(`Удалить этап «${st.name}»?`)){db.stages=db.stages.filter(s=>s!==st);persist();if(sessionToken())cloudPush().catch(e=>toast('Не удалось синхронизировать данные.'));render();toast('Этап удалён.')}}
+ const stage=e.target.closest('[data-stage-action]');if(stage)changeStage(stage.dataset.stageAction,stage.dataset.stageId);
 });
 document.addEventListener('change',e=>{const el=e.target.closest('[data-stage-date]');if(el&&!requireEditor())return;if(!el)return;const st=db.stages.find(s=>s.id===el.dataset.stageDate);if(!st)return;if(el.value){st.start=el.value;persist();if(sessionToken())cloudPush().catch(e=>toast('Не удалось синхронизировать данные.'));render();toast('Дата начала этапа обновлена. Допуски пересчитаны.')}else el.value=st.start});
 $('search').addEventListener('input',render);['statusFilter','stageFilter'].forEach(id=>$(id).addEventListener('change',render));
 
-document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{if(!requireEditor())return;if(!db.stages.length){toast('Сначала добавь хотя бы один этап работ.');show('stages');return}$('date').value=iso(TODAY);openModal('addModal','material')}));
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{if(!requireEditor())return;if(!sortedStages().length){toast('Сначала добавь хотя бы один этап работ.');show('stages');return}$('date').value=iso(TODAY);openModal('addModal','material')}));
 document.querySelectorAll('[data-add-stage]').forEach(b=>b.addEventListener('click',()=>{if(!requireEditor())return;$('stStart').value=iso(TODAY);openModal('stageModal','stName')}));
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
 document.querySelectorAll('.modalback').forEach(m=>m.addEventListener('mousedown',e=>{if(e.target===m)m.classList.remove('show')}));
@@ -848,26 +897,21 @@ $('signatureForm').addEventListener('submit',async event=>{
  signatureSaving=true;
  buttons.forEach(button=>button.disabled=true);
  try{
-  if(!await ensureSession())throw new Error('Сессия истекла. Войдите снова и повторите действие.');
-  const rows=await sbRequest('/rest/v1/project_data?id=eq.1&select=data,updated_at');
-  const row=rows[0];
-  if(!row)throw new Error('Данные проекта пока недоступны.');
-  const next=row.data;
-  const current=next.items.find(item=>item.batch.toLowerCase()===delivery.batch.toLowerCase());
-  if(changes){
-   if(!current)throw new Error('Поставка уже удалена. Обновите страницу.');
-   current.attachments=current.attachments||[];
-   if(deliverySnapshot(current)!==deliverySnapshot(delivery))throw new Error('Поставка изменилась. Обновите страницу и проверьте её заново.');
-   Object.assign(current,changes,{approvalSignature:signature});
-  }else{
-   if(current)throw new Error('Такая партия уже есть в реестре. Укажите уникальный номер.');
-   next.items.unshift({...delivery,submissionSignature:signature});
-  }
-  if(!next.stages.some(stage=>stage.id===(changes||delivery).stage))throw new Error('Выбранный этап уже удалён. Обновите страницу.');
-  const revision=row.updated_at===null?'is.null':'eq.'+encodeURIComponent(row.updated_at);
-  const saved=await sbRequest('/rest/v1/project_data?id=eq.1&updated_at='+revision,{method:'PATCH',headers:{Prefer:'return=representation'},body:{data:next,updated_at:new Date().toISOString()}});
-  if(!saved.length)throw new Error('Данные проекта изменились. Повторите действие.');
-  db=next;
+  db=await updateProject(next=>{
+   const current=next.items.find(item=>item.batch.toLowerCase()===delivery.batch.toLowerCase());
+   const destination=next.stages.find(stage=>stage.id===(changes||delivery).stage);
+   if(!destination||destination.completedAt)throw new Error('Выбранный этап удалён или завершён. Обновите страницу.');
+   if(changes){
+    if(!current)throw new Error('Поставка уже удалена. Обновите страницу.');
+    if(next.stages.some(stage=>stage.id===current.stage&&stage.completedAt))throw new Error('Этап уже завершён. Обновите страницу.');
+    current.attachments=current.attachments||[];
+    if(deliverySnapshot(current)!==deliverySnapshot(delivery))throw new Error('Поставка изменилась. Обновите страницу и проверьте её заново.');
+    Object.assign(current,changes,{approvalSignature:signature});
+   }else{
+    if(current)throw new Error('Такая партия уже есть в реестре. Укажите уникальный номер.');
+    next.items.unshift({...delivery,submissionSignature:signature});
+   }
+  });
   persist();
   signatureDialog.close();
   if(changes)closeModal('detailModal');
@@ -878,13 +922,32 @@ $('signatureForm').addEventListener('submit',async event=>{
  finally{signatureSaving=false;buttons.forEach(button=>button.disabled=false)}
 });
 $('stageForm').addEventListener('submit',e=>{e.preventDefault();if(!requireEditor())return;db.stages.push({id:'s'+Date.now().toString(36),name:$('stName').value.trim(),work:$('stWork').value.trim(),start:$('stStart').value});persist();if(sessionToken())cloudPush().catch(e=>toast('Не удалось синхронизировать данные.'));e.target.reset();closeModal('stageModal');render();toast('Этап добавлен. Теперь можно привязывать к нему поставки.')});
-document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>{if(!requireEditor())return;if(confirm('Вернуть исходные демонстрационные данные? Текущие изменения будут удалены.')){db=makeSeed();persist();if(sessionToken())cloudPush().catch(e=>toast('Не удалось синхронизировать данные.'));render();toast('Демонстрационные данные восстановлены')}}));
+document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',async()=>{
+ if(!requireEditor()||!confirm('Сбросить рабочие данные до исходного примера? Завершённые этапы сохранятся.'))return;
+ try{
+  db=await updateProject(data=>{
+   const seed=makeSeed();
+   const archived=data.stages.filter(s=>s.completedAt);
+   const archivedIds=new Set(archived.map(s=>s.id));
+   const archivedItems=data.items.filter(d=>archivedIds.has(d.stage));
+   const archivedBatches=new Set(archivedItems.map(d=>d.batch.toLowerCase()));
+   for(const stage of seed.stages)if(archivedIds.has(stage.id)){
+    const id=crypto.randomUUID();
+    seed.items.filter(d=>d.stage===stage.id).forEach(d=>d.stage=id);
+    stage.id=id;
+   }
+   data.stages=[...seed.stages,...archived];
+   data.items=[...seed.items.filter(d=>!archivedBatches.has(d.batch.toLowerCase())),...archivedItems];
+  });
+  persist();render();toast('Демонстрационные данные восстановлены.');
+ }catch(error){toast(error.message||'Не удалось сбросить рабочие данные.')}
+}));
 
 $('printBtn').addEventListener('click',()=>window.print());
 $('csvBtn').addEventListener('click',()=>{
  const q=v=>{let s=String(v==null?'':v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
  const rows=[['Материал','Партия','Поставщик','Дата поставки','Этап работ','Начало этапа','Ответственный','Статус','Что не закрыто']];
- db.items.forEach(d=>{const st=stageOf(d);rows.push([d.material,d.batch,d.supplier,fmt(d.date),st?st.name:'',st?fmt(st.start):'',d.owner||'',labels[statusOf(d)],statusOf(d)==='ok'?'':noteFor(d)])});
+ activeDeliveries().forEach(d=>{const st=stageOf(d);rows.push([d.material,d.batch,d.supplier,fmt(d.date),st?st.name:'',st?fmt(st.start):'',d.owner||'',labels[statusOf(d)],statusOf(d)==='ok'?'':noteFor(d)])});
  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stroykontrol_report_'+iso(TODAY)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('CSV сформирован');
 });
 $('authBtn').addEventListener('click',()=>{
